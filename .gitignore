@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.pt
+*.t7
+*.pth
+!data/feasibility/*.pt
+outputs/
+outputs_*/
+slurm_logs/
+scripts/slurm_*.sh
+scripts/submit_all.sh
+*.slurm
+pymp-*/
+.DS_Store

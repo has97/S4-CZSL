@@ -1,0 +1,61 @@
+# ComposDG configuration for MIT-States (S4-CZSL)
+
+experiment:
+  name: composdg-mitstates
+  dataset: mitstates
+  data_root: /home/vis-comp/mohamad.hassan/datasets
+  data_dir: mit-states
+  splitname: compositional-split-natural
+  feasibility_path: data/feasibility/feasibility_mit-states.pt
+
+model:
+  clip_model: ViT-L/14
+  clip_arch: /home/vis-comp/mohamad.hassan/Compos/weights/ViT-L-14.pt
+  context_length: 8
+  prompt_template:
+    - "a photo of x x"
+    - "a photo of x"
+    - "a photo of x"
+  ctx_init:
+    - "a photo of "
+    - "a photo of "
+    - "a photo of "
+  reduction_factor: 4
+  adapter_dropout: 0.1
+  attr_dropout: 0.3
+  fft_bands: 4
+  fft_noise_std: 0.1
+  comps_temp: 0.05
+  attrs_temp: 0.05
+  objs_temp: 0.05
+  superclass_temp: 0.2
+  comp_loss_weight: 1.0
+  attr_loss_weight: 0.25
+  obj_loss_weight: 0.25
+  superclass_loss_weight: 0.1
+  comp_fusion_weight: 1.0
+  attr_fusion_weight: 0.01
+  obj_fusion_weight: 0.01
+  ow_comp_fusion_weight: 1.0
+  ow_attr_fusion_weight: 0.25
+  ow_obj_fusion_weight: 0.25
+
+training:
+  train_only: true
+  norm_family: clip
+  batch_size: 64
+  test_batch_size: 64
+  lr: 3.0e-5
+  wd: 1.0e-5
+  max_epochs: 6
+  eval_val_every: 1
+  log_interval: 100
+  workers: 8
+  seed: 0
+
+evaluation:
+  test_set: test
+  topk: 1
+  bias: 1000.0
+  threshold_trials: 50
+  text_batch_size: 1024
