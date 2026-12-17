@@ -143,19 +143,3 @@ python eval.py \
   --open_world \
   --results_file outputs/mitstates-natural/results/ow_natural_to_painting.json
 ```
-
-### Tabulating Results
-
-```bash
-python tools/tabulate_results.py outputs --output outputs/all_results.csv
-```
-
-## Citation
-
-```bibtex
-@inproceedings{hassan2026s4czsl,
-  title     = {S4-CZSL: Single-Source Stylistic Shift for Compositional Zero-Shot Learning},
-  author    = {Mohamad Hassan N C and Akhil Vasim and Murshid Aalam N C and Sankha Subhra Mullick and Muhammad Haris Khan and Subhasis Chaudhuri and Biplab Banerjee},
-  year      = {2026}
-}
-```
